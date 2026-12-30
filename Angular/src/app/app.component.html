@@ -9,69 +9,86 @@
     (onSelectionChanged)="selectEmployee($event)"
     (onExporting)="exportGrid($event)"
   >
-    <dxi-column dataField="FullName" [fixed]="true">
-      <dxi-validation-rule type="required"></dxi-validation-rule>
-    </dxi-column>
-    <dxi-column dataField="Position">
-      <dxi-validation-rule type="required"></dxi-validation-rule>
-    </dxi-column>
-    <dxi-column dataField="BirthDate" dataType="date" [width]="100">
-      <dxi-validation-rule type="required"></dxi-validation-rule>
-    </dxi-column>
-    <dxi-column dataField="HireDate" dataType="date" [width]="100">
-      <dxi-validation-rule type="required"></dxi-validation-rule>
-    </dxi-column>
-    <dxi-column dataField="City"></dxi-column>
-    <dxi-column dataField="Country" [groupIndex]="0" sortOrder="asc">
-      <dxi-validation-rule type="required"></dxi-validation-rule>
-    </dxi-column>
-    <dxi-column dataField="Address"></dxi-column>
-    <dxi-column dataField="HomePhone"></dxi-column>
-    <dxi-column dataField="PostalCode" [visible]="false"></dxi-column>
-    <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
-    <dxo-column-fixing [enabled]="true"></dxo-column-fixing>
-    <dxo-sorting mode="multiple"></dxo-sorting>
-    <dxo-filter-row [visible]="true"></dxo-filter-row>
-    <dxo-search-panel [visible]="true"></dxo-search-panel>
-    <dxo-group-panel [visible]="true"></dxo-group-panel>
-    <dxo-selection mode="single"></dxo-selection>
-    <dxo-summary>
-      <dxi-group-item summaryType="count"> </dxi-group-item>
-    </dxo-summary>
-    <dxo-editing
+    <dxi-data-grid-column dataField="FullName" [fixed]="true">
+      <dxi-data-grid-validation-rule
+        type="required"
+      ></dxi-data-grid-validation-rule>
+    </dxi-data-grid-column>
+    <dxi-data-grid-column dataField="Position">
+      <dxi-data-grid-validation-rule
+        type="required"
+      ></dxi-data-grid-validation-rule>
+    </dxi-data-grid-column>
+    <dxi-data-grid-column dataField="BirthDate" dataType="date" [width]="100">
+      <dxi-data-grid-validation-rule
+        type="required"
+      ></dxi-data-grid-validation-rule>
+    </dxi-data-grid-column>
+    <dxi-data-grid-column dataField="HireDate" dataType="date" [width]="100">
+      <dxi-data-grid-validation-rule
+        type="required"
+      ></dxi-data-grid-validation-rule>
+    </dxi-data-grid-column>
+    <dxi-data-grid-column dataField="City"></dxi-data-grid-column>
+    <dxi-data-grid-column dataField="Country" [groupIndex]="0" sortOrder="asc">
+      <dxi-data-grid-validation-rule
+        type="required"
+      ></dxi-data-grid-validation-rule>
+    </dxi-data-grid-column>
+    <dxi-data-grid-column dataField="Address"></dxi-data-grid-column>
+    <dxi-data-grid-column dataField="HomePhone"></dxi-data-grid-column>
+    <dxi-data-grid-column
+      dataField="PostalCode"
+      [visible]="false"
+    ></dxi-data-grid-column>
+    <dxo-data-grid-column-chooser
+      [enabled]="true"
+    ></dxo-data-grid-column-chooser>
+    <dxo-data-grid-column-fixing [enabled]="true"></dxo-data-grid-column-fixing>
+    <dxo-data-grid-sorting mode="multiple"></dxo-data-grid-sorting>
+    <dxo-data-grid-filter-row [visible]="true"></dxo-data-grid-filter-row>
+    <dxo-data-grid-search-panel [visible]="true"></dxo-data-grid-search-panel>
+    <dxo-data-grid-group-panel [visible]="true"></dxo-data-grid-group-panel>
+    <dxo-data-grid-selection mode="single"></dxo-data-grid-selection>
+    <dxo-data-grid-summary>
+      <dxi-data-grid-group-item summaryType="count"> </dxi-data-grid-group-item>
+    </dxo-data-grid-summary>
+    <dxo-data-grid-editing
       mode="popup"
       [allowUpdating]="true"
       [allowDeleting]="true"
       [allowAdding]="true"
     >
-    </dxo-editing>
-    <dxo-grouping [autoExpandAll]="expanded"></dxo-grouping>
-    <dxo-toolbar>
-      <dxi-item name="groupPanel"></dxi-item>
-      <dxi-item location="after">
+    </dxo-data-grid-editing>
+    <dxo-data-grid-grouping [autoExpandAll]="expanded"></dxo-data-grid-grouping>
+    <dxo-data-grid-toolbar>
+      <dxi-data-grid-item name="groupPanel"></dxi-data-grid-item>
+      <dxi-data-grid-item location="after">
         <dx-button
           [text]="expanded ? 'Collapse All' : 'Expand All'"
           [width]="136"
           (onClick)="expanded = !expanded"
         >
         </dx-button>
-      </dxi-item>
-      <dxi-item name="addRowButton" showText="always"></dxi-item>
-      <dxi-item name="exportButton"></dxi-item>
-      <dxi-item name="columnChooserButton"></dxi-item>
-      <dxi-item name="searchPanel"></dxi-item>
-    </dxo-toolbar>
-    <dxo-master-detail [enabled]="true" [template]="'employee-info'">
-    </dxo-master-detail>
+      </dxi-data-grid-item>
+      <dxi-data-grid-item
+        name="addRowButton"
+        showText="always"
+      ></dxi-data-grid-item>
+      <dxi-data-grid-item name="exportButton"></dxi-data-grid-item>
+      <dxi-data-grid-item name="columnChooserButton"></dxi-data-grid-item>
+      <dxi-data-grid-item name="searchPanel"></dxi-data-grid-item>
+    </dxo-data-grid-toolbar>
+    <dxo-data-grid-master-detail [enabled]="true" [template]="'employee-info'">
+    </dxo-data-grid-master-detail>
     <div *dxTemplate="let employee of 'employee-info'">
       <img class="employee-photo" [src]="employee.data.Photo" />
       <p class="employee-notes">{{ employee.data.Notes }}</p>
     </div>
-    <dxo-export [enabled]="true" [formats]="['xlsx', 'pdf']"> </dxo-export>
+    <dxo-data-grid-export [enabled]="true" [formats]="['xlsx', 'pdf']">
+    </dxo-data-grid-export>
   </dx-data-grid>
-  @if (selectedEmployee) {
-  <p id="selected-employee">
-    Selected employee: {{ selectedEmployee.FullName }}
-  </p>
+  @if (selectedEmployee(); as employee) {
+    <p id="selected-employee"> Selected employee: {{ employee.FullName }} </p>
   }
 </div>

@@ -1,26 +1,24 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Workbook } from 'devextreme-exceljs-fork';
 import { saveAs } from 'file-saver';
 import { exportDataGrid as exportDataGridToPdf } from 'devextreme/pdf_exporter';
 import { jsPDF } from 'jspdf';
 import { exportDataGrid } from 'devextreme/excel_exporter';
-import { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
+import { DxDataGridModule, DxButtonModule } from 'devextreme-angular';
+import type { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import { Employee, EmployeesService } from './employees.service';
 
-import { DxDataGridModule } from 'devextreme-angular';
-import { DxButtonModule } from 'devextreme-angular/ui/button';
 
 @Component({
     selector: 'app-root',
     imports: [DxDataGridModule, DxButtonModule],
     templateUrl: './app.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
   employees: Employee[] = [];
 
-  selectedEmployee: Employee | null = null;
+  readonly selectedEmployee = signal<Employee | null>(null);
 
   expanded = true;
 
@@ -31,7 +29,7 @@ export class AppComponent {
   selectEmployee(e: DxDataGridTypes.SelectionChangedEvent): void {
     e.component.byKey(e.currentSelectedRowKeys[0]).then((employee: Employee | undefined) => {
       if (employee) {
-        this.selectedEmployee = employee;
+        this.selectedEmployee.set(employee);
       }
     }).catch(() => { });
   }
