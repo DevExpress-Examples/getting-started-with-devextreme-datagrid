@@ -25,7 +25,7 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme-react/common/export/excel';
 import { jsPDF } from 'jspdf';
 import { exportDataGrid as exportDataGridToPdf } from 'devextreme/pdf_exporter';
-import 'devextreme/dist/css/dx.fluent.blue.light.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.css';
 import './App.css';
 import { employees, type Employee } from './employees';
 
