@@ -304,7 +304,7 @@ TesterMetadata.xml
 # Backup files
 *.bak
 
-*/wwwroot/js/vendor.js
+*/wwwroot/js/*
 !*/wwwroot/js
 !*/wwwroot/js/helpers
 !*/wwwroot/js/helpers/**
