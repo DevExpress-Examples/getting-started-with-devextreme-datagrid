@@ -144,7 +144,7 @@ import { exportDataGrid } from 'devextreme/excel_exporter';
 import { jsPDF } from 'jspdf';
 import { exportDataGrid as exportDataGridToPdf } from 'devextreme/pdf_exporter';
 
-import 'devextreme/dist/css/dx.fluent.blue.light.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.css';
 
 // Reactive data
 const employees = ref<Employee[]>(getEmployees());

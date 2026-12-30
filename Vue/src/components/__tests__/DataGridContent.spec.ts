@@ -6,6 +6,6 @@ import DataGridContent from '../DataGridContent.vue';
 describe('DataGridContent', () => {
   it('renders properly', () => {
     const wrapper = mount(DataGridContent);
-    expect(wrapper.text()).toContain('DataGrid');
+    expect(wrapper.find('.dx-widget').exists()).toBe(true);
   });
 });
